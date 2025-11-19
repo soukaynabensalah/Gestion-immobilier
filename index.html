@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ImmoMaroc - Gestion Locative</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <h1>Immo<span class="highlight">Maroc</span></h1>
+        <p>Gestion simple des logements locatifs</p>
+      </div>
+      <div class="nav-stats">
+        <div class="stat">
+          <span class="stat-number" id="totalLogements">0</span>
+          <span class="stat-label">Logements</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="totalLoyer">0</span>
+          <span class="stat-label">MAD/mois</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="search-section">
+      <div class="search-container">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Rechercher par adresse, ville, type ou nom du locataire…" />
+          <button class="search-clear" id="clearSearch" title="Effacer" style="display: none;">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="filter-toggle">
+          <button id="filterToggle" class="btn-outline">
+            <i class="fas fa-filter"></i> Filtres
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-section" id="filterSection" style="display: none;">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label>Ville</label>
+            <select id="filterVille">
+              <option value="">Toutes les villes</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Type de logement</label>
+            <select id="filterType">
+              <option value="">Tous les types</option>
+              <option value="Studio">Studio</option>
+              <option value="T2">T2</option>
+              <option value="T3">T3</option>
+              <option value="T4">T4</option>
+              <option value="Villa">Villa</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Loyer max (MAD)</label>
+            <input type="number" id="filterLoyerMax" placeholder="Ex: 5000" min="0">
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button id="applyFilters" class="btn-primary">Appliquer les filtres</button>
+          <button id="resetFilters" class="btn-outline">Réinitialiser</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section card">
+      <div class="form-header">
+        <h2><i class="fas fa-plus-circle"></i> Ajouter un nouveau logement</h2>
+        <button id="toggleForm" class="btn-icon" title="Montrer / Cacher le formulaire">
+          <i class="fas fa-chevron-down"></i>
+        </button>
+      </div>
+
+      <form id="addLogementForm" class="collapsible-form">
+        <div class="form-tabs" role="tablist">
+          <div class="tab active" data-tab="info" role="tab" aria-selected="true">Informations générales</div>
+          <div class="tab" data-tab="locataire" role="tab" aria-selected="false">Locataire</div>
+        </div>
+
+        <div class="tab-content active" id="tab-info">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="adresse">Adresse complète</label>
+              <input type="text" id="adresse" placeholder="45, Bd Mohamed V, Casablanca" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="superficie">Superficie (m²)</label>
+              <input type="number" id="superficie" placeholder="Ex: 65" min="1" required />
+            </div>
+            <div class="input-group">
+              <label for="loyerBase">Loyer de base (MAD)</label>
+              <input type="number" id="loyerBase" placeholder="Ex: 3500" min="0" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="type">Type de logement</label>
+              <input type="text" id="type" placeholder="Studio, T2, Villa…" required list="typeSuggestions" />
+              <datalist id="typeSuggestions">
+                <option value="Studio">
+                <option value="T2">
+                <option value="T3">
+                <option value="T4">
+                <option value="Villa">
+              </datalist>
+            </div>
+            <div class="input-group">
+              <label for="communeId">Ville</label>
+              <select id="communeId" required>
+                <option value="">— Sélectionner une ville —</option>
+                <option value="Casablanca">Casablanca</option>
+                <option value="Rabat">Rabat</option>
+                <option value="Marrakech">Marrakech</option>
+                <option value="Fès">Fès</option>
+                <option value="Tanger">Tanger</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-locataire">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="signataireNom">Nom complet du locataire</label>
+              <input type="text" id="signataireNom" placeholder="Soukayna Ben Salah" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="locataireEmail">Email du locataire</label>
+              <input type="email" id="locataireEmail" placeholder="soukayna@example.com" />
+            </div>
+            <div class="input-group">
+              <label for="locatairePhone">Téléphone du locataire</label>
+              <input type="tel" id="locatairePhone" placeholder="06 12 34 56 78" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="dateEntree">Date d'entrée</label>
+              <input type="date" id="dateEntree" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="prevTab" class="btn-outline" style="display: none;">
+            <i class="fas fa-arrow-left"></i> Précédent
+          </button>
+          <button type="button" id="nextTab" class="btn-primary">
+            Suivant <i class="fas fa-arrow-right"></i>
+          </button>
+          <button type="submit" id="submitForm" class="btn-primary" style="display: none;">
+            <i class="fas fa-check"></i> Ajouter le logement
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="logements-section">
+      <div class="section-header">
+        <h2><i class="fas fa-building"></i> Vos logements</h2>
+        <div class="view-toggle">
+          <button id="gridView" class="btn-icon active" title="Vue grille">
+            <i class="fas fa-th"></i>
+          </button>
+          <button id="listView" class="btn-icon" title="Vue liste">
+            <i class="fas fa-list"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <i class="fas fa-home"></i>
+        <h3>Aucun logement trouvé</h3>
+        <p>Commencez par ajouter votre premier logement locatif</p>
+        <button id="addFirstLogement" class="btn-primary">
+          <i class="fas fa-plus"></i> Ajouter un logement
+        </button>
+      </div>
+
+      <div id="logementsList" class="logements-grid grid-view" aria-live="polite">
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
